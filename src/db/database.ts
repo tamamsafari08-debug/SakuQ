@@ -1,5 +1,4 @@
 import Dexie, { type Table } from 'dexie';
-import { INITIAL_TRANSACTIONS } from '../data/mockData';
 import type { BackupPayload, Transaction } from '../types/finance';
 
 interface MetaRecord {
@@ -29,15 +28,18 @@ export function ensureDatabaseSeeded(): Promise<void> {
     seedPromise = (async () => {
       const seeded = await db.meta.get('seeded');
       if (!seeded) {
-        const count = await db.transactions.count();
-        if (count === 0) {
-          await db.transactions.bulkAdd(INITIAL_TRANSACTIONS.map((tx) => ({ ...tx })));
-        }
         await db.meta.put({ key: 'seeded', value: '1' });
       }
     })();
   }
   return seedPromise;
+}
+
+export async function clearAllTransactions(): Promise<void> {
+  await db.transaction('rw', db.transactions, db.meta, async () => {
+    await db.transactions.clear();
+    await db.meta.put({ key: 'seeded', value: '1' });
+  });
 }
 
 export async function exportBackupJson(): Promise<string> {

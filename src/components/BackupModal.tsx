@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import {
+  clearAllTransactions,
   exportBackupJson,
   exportTransactionsCsv,
   importBackupJson,
@@ -55,6 +56,7 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
   const fileRef = useRef<HTMLInputElement>(null);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [isError, setIsError] = useState(false);
+  const [confirmReset, setConfirmReset] = useState(false);
 
   if (!open) return null;
 
@@ -113,6 +115,22 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
     } catch {
       setIsError(true);
       setStatusMessage('Gagal menyalin backup ke clipboard.');
+    }
+  };
+
+  const handleResetAll = async () => {
+    if (!confirmReset) {
+      setConfirmReset(true);
+      return;
+    }
+    try {
+      await clearAllTransactions();
+      setConfirmReset(false);
+      setIsError(false);
+      setStatusMessage('Semua transaksi berhasil dihapus. Saldo kembali Rp 0.');
+    } catch {
+      setIsError(true);
+      setStatusMessage('Gagal menghapus semua transaksi.');
     }
   };
 
@@ -221,6 +239,30 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
               className="sr-only"
             />
           </label>
+
+          <div className="pt-gutter-sm mt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+            <button
+              type="button"
+              onClick={handleResetAll}
+              className="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-expense-container dark:bg-dark-expense-container text-light-on-expense-container dark:text-dark-on-expense-container font-label text-label-lg hover:opacity-95 transition-opacity"
+            >
+              <AppIcon name="delete" className="w-4 h-4" />
+              <span>
+                {confirmReset
+                  ? 'Ketuk Sekali Lagi untuk Hapus Semua'
+                  : 'Hapus Semua Transaksi (Mulai dari 0)'}
+              </span>
+            </button>
+            {confirmReset && (
+              <button
+                type="button"
+                onClick={() => setConfirmReset(false)}
+                className="w-full py-2 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:underline"
+              >
+                Batal
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </div>
