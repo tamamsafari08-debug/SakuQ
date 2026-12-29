@@ -1,0 +1,44 @@
+{
+  "projectId": "13985973477009638151",
+  "title": "SakuQ Financial App UI",
+  "deviceType": "MOBILE",
+  "Last Sync Time": "2026-12-29T21:44:00+07:00",
+  "screens": {
+    "dashboard": {
+      "id": "node_5758963878861476478",
+      "label": "Dashboard",
+      "sourceScreen": "projects/13985973477009638151/screens/node_5758963878861476478",
+      "width": 390,
+      "height": 1182,
+      "x": 1538,
+      "y": -6
+    },
+    "catat-transaksi": {
+      "id": "node_12277176019874176783",
+      "label": "Catat Transaksi",
+      "sourceScreen": "projects/13985973477009638151/screens/node_12277176019874176783",
+      "width": 390,
+      "height": 1033,
+      "x": 2040,
+      "y": 0
+    },
+    "riwayat-transaksi": {
+      "id": "node_385724769733729924",
+      "label": "Riwayat Transaksi",
+      "sourceScreen": "projects/13985973477009638151/screens/node_385724769733729924",
+      "width": 390,
+      "height": 907,
+      "x": 2530,
+      "y": 0
+    },
+    "laporan-keuangan": {
+      "id": "node_5675957508293977717",
+      "label": "Laporan Keuangan Bulanan",
+      "sourceScreen": "projects/13985973477009638151/screens/node_5675957508293977717",
+      "width": 390,
+      "height": 1596,
+      "x": 1060,
+      "y": -6
+    }
+  }
+}
