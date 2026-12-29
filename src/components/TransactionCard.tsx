@@ -85,9 +85,12 @@ export function TransactionCard({
           {onDelete && transaction.id !== undefined && (
             <button
               type="button"
-              onClick={() => onDelete(transaction.id!)}
+              onClick={(e) => {
+                e.stopPropagation();
+                void onDelete(transaction.id!);
+              }}
               aria-label={`Hapus transaksi ${transaction.title}`}
-              className="w-7 h-7 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-expense-container dark:hover:bg-dark-expense-container hover:text-light-on-expense-container dark:hover:text-dark-on-expense-container flex items-center justify-center transition-colors"
+              className="w-10 h-10 -mr-1 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-expense-container dark:hover:bg-dark-expense-container hover:text-light-on-expense-container dark:hover:text-dark-on-expense-container active:scale-95 flex items-center justify-center transition-colors cursor-pointer touch-manipulation"
             >
               <AppIcon name="delete" className="w-4 h-4" />
             </button>

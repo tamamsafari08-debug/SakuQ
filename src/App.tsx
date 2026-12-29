@@ -121,6 +121,7 @@ function AppContent({ initialDate = getTodayIsoDate() }: AppContentProps) {
                 balances={balances}
                 totals={totals}
                 recentTransactions={transactions}
+                onDeleteTransaction={deleteTransaction}
               />
             }
           />

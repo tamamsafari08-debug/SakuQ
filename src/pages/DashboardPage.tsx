@@ -15,12 +15,14 @@ export interface DashboardPageProps {
     readonly nonTunaiExpense: number;
   };
   readonly recentTransactions: readonly Transaction[];
+  readonly onDeleteTransaction: (id: number) => Promise<void>;
 }
 
 export function DashboardPage({
   balances,
   totals,
   recentTransactions,
+  onDeleteTransaction,
 }: DashboardPageProps) {
   return (
     <div className="flex flex-col gap-gutter-lg">
@@ -205,7 +207,12 @@ export function DashboardPage({
           ) : (
             <ul className="flex flex-col gap-gutter-sm">
               {recentTransactions.slice(0, 5).map((tx) => (
-                <TransactionCard key={tx.id ?? tx.createdAt} transaction={tx} showDate />
+                <TransactionCard
+                  key={tx.id ?? tx.createdAt}
+                  transaction={tx}
+                  showDate
+                  onDelete={onDeleteTransaction}
+                />
               ))}
             </ul>
           )}
