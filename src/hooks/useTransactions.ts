@@ -28,7 +28,6 @@ export function useTransactions() {
   }, []);
 
   const transactions = useLiveQuery(async () => {
-    await ensureDatabaseSeeded();
     const list = await db.transactions.toArray();
     return list.sort((a, b) => {
       if (a.date !== b.date) return b.date.localeCompare(a.date);
