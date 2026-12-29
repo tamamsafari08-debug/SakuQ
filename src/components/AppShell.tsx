@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { APP_INFO, NAV_ITEMS } from '../data/mockData';
+import { AppIcon } from './AppIcon';
 
 export interface AppShellProps {
   readonly title: string;
@@ -62,13 +63,7 @@ export function AppShell({
                     : 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface'
                 }`}
               >
-                <span
-                  className="material-symbols-outlined text-headline-md"
-                  style={active ? { fontVariationSettings: "'FILL' 1" } : undefined}
-                  aria-hidden="true"
-                >
-                  {item.icon}
-                </span>
+                <AppIcon name={item.icon} className="w-5 h-5" />
                 <span>{item.label}</span>
               </Link>
             );
@@ -81,9 +76,7 @@ export function AppShell({
             onClick={onOpenBackup}
             className="w-full flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md transition-colors"
           >
-            <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-              backup
-            </span>
+            <AppIcon name="backup" className="w-4 h-4" />
             <span>Backup &amp; Restore</span>
           </button>
           <button
@@ -91,9 +84,7 @@ export function AppShell({
             onClick={onToggleTheme}
             className="w-full flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md transition-colors"
           >
-            <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-              {isDark ? 'light_mode' : 'dark_mode'}
-            </span>
+            <AppIcon name={isDark ? 'light_mode' : 'dark_mode'} className="w-4 h-4" />
             <span>{isDark ? 'Mode Terang' : 'Mode Gelap'}</span>
           </button>
         </div>
@@ -138,9 +129,7 @@ export function AppShell({
                 title="Backup & Restore"
                 className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors"
               >
-                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                  backup
-                </span>
+                <AppIcon name="backup" className="w-4 h-4" />
               </button>
               <button
                 type="button"
@@ -149,9 +138,7 @@ export function AppShell({
                 title={isDark ? 'Mode Terang' : 'Mode Gelap'}
                 className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors"
               >
-                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                  {isDark ? 'light_mode' : 'dark_mode'}
-                </span>
+                <AppIcon name={isDark ? 'light_mode' : 'dark_mode'} className="w-4 h-4" />
               </button>
             </div>
           </div>
@@ -182,13 +169,7 @@ export function AppShell({
                     : 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface'
                 }`}
               >
-                <span
-                  className="material-symbols-outlined text-title-md"
-                  style={active ? { fontVariationSettings: "'FILL' 1" } : undefined}
-                  aria-hidden="true"
-                >
-                  {item.icon}
-                </span>
+                <AppIcon name={item.icon} className="w-5 h-5" />
                 <span className="font-label text-label-sm">{item.label}</span>
               </Link>
             );

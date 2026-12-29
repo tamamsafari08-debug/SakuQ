@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { AppIcon } from './components/AppIcon';
 import { AppShell } from './components/AppShell';
 import { BackupModal } from './components/BackupModal';
 import { useTheme } from './hooks/useTheme';
@@ -75,9 +76,7 @@ function AppContent({ initialDate = getTodayIsoDate() }: AppContentProps) {
                 aria-label="Bulan sebelumnya"
                 className="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-highest transition-colors"
               >
-                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                  chevron_left
-                </span>
+                <AppIcon name="chevron_left" className="w-4 h-4" />
               </button>
               <span className="font-label text-label-md text-light-on-surface dark:text-dark-on-surface px-gutter-xs tabular-nums">
                 {formatMonthYearId(selectedYear, selectedMonth)}
@@ -88,9 +87,7 @@ function AppContent({ initialDate = getTodayIsoDate() }: AppContentProps) {
                 aria-label="Bulan berikutnya"
                 className="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-highest transition-colors"
               >
-                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                  chevron_right
-                </span>
+                <AppIcon name="chevron_right" className="w-4 h-4" />
               </button>
             </div>
           ),

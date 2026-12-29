@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { getCategoryIcon } from '../data/mockData';
 import type { Transaction } from '../types/finance';
 import { formatDateId, formatSignedRupiah } from '../utils/format';
+import { AppIcon } from './AppIcon';
 
 export interface TransactionCardProps {
   readonly transaction: Transaction;
@@ -30,9 +31,7 @@ export function TransactionCard({
                 : 'bg-light-expense-container dark:bg-dark-expense-container text-light-on-expense-container dark:text-dark-on-expense-container'
             }`}
           >
-            <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-              {icon}
-            </span>
+            <AppIcon name={icon} className="w-5 h-5" />
           </div>
 
           <div className="flex flex-col gap-gutter-xs min-w-0">
@@ -65,9 +64,7 @@ export function TransactionCard({
                   onClick={() => setShowReceipt((prev) => !prev)}
                   className="inline-flex items-center gap-1 font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary border border-light-outline-variant dark:border-dark-outline-variant"
                 >
-                  <span className="material-symbols-outlined text-body-sm" aria-hidden="true">
-                    receipt
-                  </span>
+                  <AppIcon name="receipt" className="w-3.5 h-3.5" />
                   <span>{showReceipt ? 'Tutup Bukti' : 'Lihat Bukti'}</span>
                 </button>
               )}
@@ -92,9 +89,7 @@ export function TransactionCard({
               aria-label={`Hapus transaksi ${transaction.title}`}
               className="w-7 h-7 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-expense-container dark:hover:bg-dark-expense-container hover:text-light-on-expense-container dark:hover:text-dark-on-expense-container flex items-center justify-center transition-colors"
             >
-              <span className="material-symbols-outlined text-body-lg" aria-hidden="true">
-                delete
-              </span>
+              <AppIcon name="delete" className="w-4 h-4" />
             </button>
           )}
         </div>

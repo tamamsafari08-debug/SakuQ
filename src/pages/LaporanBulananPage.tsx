@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { AppIcon } from '../components/AppIcon';
 import { PocketDonutChart } from '../components/PocketDonutChart';
 import { QuickAddModal } from '../components/QuickAddModal';
 import { TransactionCard } from '../components/TransactionCard';
@@ -81,12 +82,10 @@ export function LaporanBulananPage({
             {/* Tunai */}
             <article className="h-full rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
               <header className="flex items-center gap-gutter-xs">
-                <span
-                  className="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary"
-                  aria-hidden="true"
-                >
-                  payments
-                </span>
+                <AppIcon
+                  name="payments"
+                  className="w-5 h-5 text-light-primary dark:text-dark-primary"
+                />
                 <h3 className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
                   Tunai
                 </h3>
@@ -122,12 +121,10 @@ export function LaporanBulananPage({
             {/* Non-Tunai */}
             <article className="h-full rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
               <header className="flex items-center gap-gutter-xs">
-                <span
-                  className="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary"
-                  aria-hidden="true"
-                >
-                  account_balance_wallet
-                </span>
+                <AppIcon
+                  name="account_balance_wallet"
+                  className="w-5 h-5 text-light-primary dark:text-dark-primary"
+                />
                 <h3 className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
                   Non-Tunai
                 </h3>
@@ -335,9 +332,7 @@ export function LaporanBulananPage({
           onClick={() => setQuickAddOpen(true)}
           className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg shadow-lg hover:bg-sage-700 dark:hover:opacity-90 active:scale-95 transition-transform duration-state-change ease-state-change"
         >
-          <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-            add
-          </span>
+          <AppIcon name="add" className="w-5 h-5" />
           <span>Catat Transaksi</span>
         </button>
       </div>

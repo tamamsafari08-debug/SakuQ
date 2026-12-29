@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { AppIcon } from '../components/AppIcon';
 import { TransactionCard } from '../components/TransactionCard';
 import type { PocketType, Transaction } from '../types/finance';
 import { formatDateId } from '../utils/format';
@@ -45,12 +46,10 @@ export function RiwayatTransaksiPage({
       {/* Search + Filter Row */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-md">
         <div className="relative flex-1 max-w-lg flex items-center rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low px-gutter-md py-gutter-sm focus-within:border-light-primary dark:focus-within:border-dark-primary">
-          <span
-            className="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant mr-gutter-sm"
-            aria-hidden="true"
-          >
-            search
-          </span>
+          <AppIcon
+            name="search"
+            className="w-5 h-5 text-light-on-surface-variant dark:text-dark-on-surface-variant mr-gutter-sm shrink-0"
+          />
           <input
             id="history-search"
             type="search"

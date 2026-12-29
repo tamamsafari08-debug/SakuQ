@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { AppIcon } from '../components/AppIcon';
 import { PocketDonutChart } from '../components/PocketDonutChart';
 import { TransactionCard } from '../components/TransactionCard';
 import { APP_INFO } from '../data/mockData';
@@ -49,9 +50,7 @@ export function DashboardPage({
             <div className="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-sage-500 dark:border-dark-primary/30">
               <div className="flex items-center gap-gutter-sm">
                 <div className="w-8 h-8 rounded-full bg-sage-700 dark:bg-dark-primary/20 text-sage-100 dark:text-dark-on-primary-container flex items-center justify-center shrink-0">
-                  <span className="material-symbols-outlined text-body-lg" aria-hidden="true">
-                    south_west
-                  </span>
+                  <AppIcon name="south_west" className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
                   <p className="font-label text-label-sm text-sage-100 dark:text-dark-on-primary-container/80">
@@ -64,9 +63,7 @@ export function DashboardPage({
               </div>
               <div className="flex items-center gap-gutter-sm">
                 <div className="w-8 h-8 rounded-full bg-sage-700 dark:bg-dark-primary/20 text-sage-100 dark:text-dark-on-primary-container flex items-center justify-center shrink-0">
-                  <span className="material-symbols-outlined text-body-lg" aria-hidden="true">
-                    north_east
-                  </span>
+                  <AppIcon name="north_east" className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
                   <p className="font-label text-label-sm text-sage-100 dark:text-dark-on-primary-container/80">
@@ -91,9 +88,7 @@ export function DashboardPage({
             >
               <div className="flex items-center gap-gutter-sm min-w-0">
                 <div className="w-10 h-10 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center shrink-0">
-                  <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                    add
-                  </span>
+                  <AppIcon name="add" className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
                   <p className="font-label text-label-lg text-light-on-primary-container dark:text-dark-on-primary-container">
@@ -104,12 +99,10 @@ export function DashboardPage({
                   </p>
                 </div>
               </div>
-              <span
-                className="material-symbols-outlined text-title-md text-light-on-primary-container dark:text-dark-on-primary-container shrink-0"
-                aria-hidden="true"
-              >
-                chevron_right
-              </span>
+              <AppIcon
+                name="chevron_right"
+                className="w-5 h-5 text-light-on-primary-container dark:text-dark-on-primary-container shrink-0"
+              />
             </Link>
           </section>
 
@@ -130,12 +123,10 @@ export function DashboardPage({
             <div className="grid grid-cols-2 items-stretch gap-gutter-sm">
               <article className="h-full rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
                 <header className="flex items-center gap-gutter-xs">
-                  <span
-                    className="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary"
-                    aria-hidden="true"
-                  >
-                    payments
-                  </span>
+                  <AppIcon
+                    name="payments"
+                    className="w-5 h-5 text-light-primary dark:text-dark-primary"
+                  />
                   <h3 className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
                     Tunai
                   </h3>
@@ -152,12 +143,10 @@ export function DashboardPage({
 
               <article className="h-full rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
                 <header className="flex items-center gap-gutter-xs">
-                  <span
-                    className="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary"
-                    aria-hidden="true"
-                  >
-                    account_balance_wallet
-                  </span>
+                  <AppIcon
+                    name="account_balance_wallet"
+                    className="w-5 h-5 text-light-primary dark:text-dark-primary"
+                  />
                   <h3 className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
                     Non-Tunai
                   </h3>

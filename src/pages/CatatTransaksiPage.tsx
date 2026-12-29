@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { AppIcon } from '../components/AppIcon';
 import { CATEGORIES, QUICK_AMOUNTS } from '../data/mockData';
 import type { NewTransactionInput } from '../hooks/useTransactions';
 import type { PocketBalance, PocketType, TransactionType } from '../types/finance';
@@ -91,9 +92,7 @@ export function CatatTransaksiPage({
           className="rounded-lg bg-light-income-container dark:bg-dark-income-container text-light-on-income-container dark:text-dark-on-income-container border border-light-income dark:border-dark-income px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm"
         >
           <div className="flex items-center gap-gutter-sm">
-            <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-              check_circle
-            </span>
+            <AppIcon name="check_circle" className="w-5 h-5" />
             <span className="font-label text-label-md">{toastMessage}</span>
           </div>
           <button
@@ -102,9 +101,7 @@ export function CatatTransaksiPage({
             aria-label="Tutup notifikasi"
             className="text-light-on-income-container dark:text-dark-on-income-container"
           >
-            <span className="material-symbols-outlined text-body-lg" aria-hidden="true">
-              close
-            </span>
+            <AppIcon name="close" className="w-4 h-4" />
           </button>
         </div>
       )}
@@ -126,9 +123,7 @@ export function CatatTransaksiPage({
                   : 'text-light-on-surface-variant dark:text-dark-on-surface-variant'
               }`}
             >
-              <span className="material-symbols-outlined text-body-lg" aria-hidden="true">
-                north_east
-              </span>
+              <AppIcon name="north_east" className="w-4 h-4" />
               <span>Pengeluaran</span>
             </button>
 
@@ -142,9 +137,7 @@ export function CatatTransaksiPage({
                   : 'text-light-on-surface-variant dark:text-dark-on-surface-variant'
               }`}
             >
-              <span className="material-symbols-outlined text-body-lg" aria-hidden="true">
-                south_west
-              </span>
+              <AppIcon name="south_west" className="w-4 h-4" />
               <span>Pemasukan</span>
             </button>
           </div>
@@ -167,9 +160,7 @@ export function CatatTransaksiPage({
               }`}
             >
               <div className="flex items-center gap-gutter-xs text-light-primary dark:text-dark-primary">
-                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                  payments
-                </span>
+                <AppIcon name="payments" className="w-5 h-5" />
                 <span className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
                   Tunai
                 </span>
@@ -190,9 +181,7 @@ export function CatatTransaksiPage({
               }`}
             >
               <div className="flex items-center gap-gutter-xs text-light-primary dark:text-dark-primary">
-                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                  account_balance_wallet
-                </span>
+                <AppIcon name="account_balance_wallet" className="w-5 h-5" />
                 <span className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
                   Non-Tunai
                 </span>
@@ -320,10 +309,9 @@ export function CatatTransaksiPage({
           <textarea
             id="note-input"
             rows={3}
-            required
             value={note}
             onChange={(e) => setNote(e.target.value)}
-            placeholder="Contoh: Nasi ayam + es teh bareng teman kantor"
+            placeholder="Contoh: Nasi ayam + es teh bareng teman kantor (opsional)"
             className="w-full rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:ring-light-primary dark:focus:ring-dark-primary"
           />
         </section>
@@ -348,9 +336,7 @@ export function CatatTransaksiPage({
               className="rounded-lg border border-dashed border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high p-gutter-md flex items-center gap-gutter-sm cursor-pointer transition-colors duration-state-change ease-state-change"
             >
               <div className="w-10 h-10 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center shrink-0">
-                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                  add_a_photo
-                </span>
+                <AppIcon name="add_a_photo" className="w-5 h-5" />
               </div>
               <div className="flex flex-col gap-gutter-xs min-w-0">
                 <span className="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
@@ -392,9 +378,7 @@ export function CatatTransaksiPage({
                 aria-label="Hapus foto bukti"
                 className="w-8 h-8 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-expense-container dark:hover:bg-dark-expense-container hover:text-light-on-expense-container dark:hover:text-dark-on-expense-container flex items-center justify-center shrink-0 transition-colors"
               >
-                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                  close
-                </span>
+                <AppIcon name="close" className="w-4 h-4" />
               </button>
             </div>
           )}
@@ -405,9 +389,7 @@ export function CatatTransaksiPage({
           type="submit"
           className="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:bg-sage-700 dark:hover:opacity-90 active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary"
         >
-          <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-            check
-          </span>
+          <AppIcon name="check" className="w-5 h-5" />
           <span>Simpan Transaksi</span>
         </button>
       </form>

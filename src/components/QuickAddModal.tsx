@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { NewTransactionInput } from '../hooks/useTransactions';
 import type { PocketType, TransactionType } from '../types/finance';
 import { formatDots, getTodayIsoDate } from '../utils/format';
+import { AppIcon } from './AppIcon';
 
 export interface QuickAddModalProps {
   readonly open: boolean;
@@ -66,9 +67,7 @@ export function QuickAddModal({ open, onClose, onSubmit }: QuickAddModalProps) {
             aria-label="Tutup form"
             className="w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface flex items-center justify-center hover:bg-light-surface-container dark:hover:bg-dark-surface-container-highest"
           >
-            <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-              close
-            </span>
+            <AppIcon name="close" className="w-4 h-4" />
           </button>
         </div>
 
@@ -178,10 +177,9 @@ export function QuickAddModal({ open, onClose, onSubmit }: QuickAddModalProps) {
             <input
               id="quick-tx-note"
               type="text"
-              required
               value={note}
               onChange={(e) => setNote(e.target.value)}
-              placeholder="Catatan singkat transaksi"
+              placeholder="Catatan singkat transaksi (opsional)"
               className="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:ring-light-primary dark:focus:ring-dark-primary"
             />
           </div>
